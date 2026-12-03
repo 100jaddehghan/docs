@@ -16,9 +16,19 @@ If you have a `models` top-level element in your `compose.yaml` file, Compose Br
 - Configures model endpoints differently for Docker Desktop vs Kubernetes.
 - Optionally deploys Docker Model Runner in Kubernetes when enabled in Helm values
 
-## Configure model runner settings
+## Customize the default transformation
 
-When deploying using generated Helm Charts, you can control the model runner configuration through Helm values.
+The [default transformation](usage.md) generates Kubernetes manifests and Kustomize overlays.
+The Docker Desktop overlay points workloads to the host Model Runner.
+The `model-runner` overlay includes the resources to deploy Model Runner in Kubernetes.
+
+To customize these manifests, see the [Model Runner templates](customize.md#model-runner-templates).
+
+## Configure a Helm deployment
+
+Use the following values when deploying with a Helm chart that exposes the
+`modelRunner` settings. For the default transformation, configure the generated
+Kubernetes manifests through the templates and overlays described above.
 
 ```yaml
 # Model Runner settings
