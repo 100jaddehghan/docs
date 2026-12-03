@@ -38,7 +38,10 @@ Docker. Volumes are a good choice for the following use cases:
 - Volumes work on both Linux and Windows containers.
 - Volumes can be more safely shared among multiple containers.
 - New volumes can have their content pre-populated by a container or build.
-- When your application requires high-performance I/O.
+- On Docker Desktop, use volumes for I/O-intensive data such as databases or
+  caches when the host doesn't need direct access to the files. This avoids
+  the overhead of sharing files between the host and the Docker VM. See
+  [File sharing](/manuals/desktop/settings-and-maintenance/settings.md#file-sharing).
 
 Volumes are not a good choice if you need to access the files from the host, as
 the volume is completely managed by Docker. Use [bind mounts](bind-mounts.md)
